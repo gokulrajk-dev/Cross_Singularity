@@ -1,4 +1,6 @@
-import 'package:singularity/all_models/User.dart';
+
+
+import 'package:singularity/shared/models/User.dart';
 
 class Student {
   final int? id;

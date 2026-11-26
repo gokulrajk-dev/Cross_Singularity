@@ -1,5 +1,5 @@
 import 'package:singularity/all_models/Department.dart';
-import 'package:singularity/all_models/User.dart';
+import 'package:singularity/shared/models/User.dart';
 
 class Teacher {
   final int? id;
