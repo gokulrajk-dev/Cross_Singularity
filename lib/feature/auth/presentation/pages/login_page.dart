@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:singularity/feature/auth/presentation/cubit/login_cubit.dart';
 import 'package:singularity/feature/auth/presentation/cubit/login_cubit_state.dart';
 
@@ -119,8 +119,8 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     super.initState();
-    email.text ="drajayasudha@gmail.com";
-    password.text="123";
+    email.text = "drajayasudha@gmail.com";
+    password.text = "123";
   }
 
   @override
@@ -128,15 +128,18 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
     email.dispose();
     password.dispose();
-
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginCubit, LoginCubitState>(
       listener: (context, state) {
-        if (state.log == loginStatus.success) {
-          context.go("/home");
+        if (state.log == loginStatus.failed) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.err),
+            ),
+          );
         }
       },
       child: Scaffold(
@@ -207,23 +210,27 @@ class _LoginPageState extends State<LoginPage> {
                             width: double.infinity,
                             height: 60,
                             child: BlocBuilder<LoginCubit, LoginCubitState>(
-                              builder: (context, state) => ElevatedButton(
-                                onPressed: () async {
-                                  await context.read<LoginCubit>().Login(
-                                      email: email.text,
-                                      password: password.text,
-                                      role: state.role.name.toUpperCase());
-                                },
-                                child: Text(
-                                  "Sign in",
-                                  style: TextStyle(color: Colors.white),
-                                ),
-                                style: ElevatedButton.styleFrom(
-                                    backgroundColor: Color(0xFF4f46e5),
+                              builder: (context, state) {
+                                return ElevatedButton(
+                                  onPressed: () {
+                                    context.read<LoginCubit>().Login(
+                                          email: email.text.trim(),
+                                          password: password.text,
+                                          role: state.role.name.toUpperCase(),
+                                        );
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFF4f46e5),
                                     shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(20))),
-                              ),
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                  ),
+                                  child: const Text(
+                                    "Sign in",
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                );
+                              },
                             ),
                           ),
                         ),

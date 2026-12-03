@@ -33,16 +33,16 @@ class College {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['college_name'] = this.collegeName;
-    data['college_code'] = this.collegeCode;
-    data['address'] = this.address;
-    data['email'] = this.email;
-    data['phone'] = this.phone;
-    data['is_active'] = this.isActive;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['college_name'] = collegeName;
+    data['college_code'] = collegeCode;
+    data['address'] = address;
+    data['email'] = email;
+    data['phone'] = phone;
+    data['is_active'] = isActive;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

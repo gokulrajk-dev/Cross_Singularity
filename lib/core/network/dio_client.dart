@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:singularity/core/network/Auth_Intercepter.dart';
 
 class Dio_client {
   late final Dio dio;
@@ -8,7 +9,7 @@ class Dio_client {
   Dio_client() {
     dio = Dio(
       BaseOptions(
-          baseUrl: "$baseUrl",
+          baseUrl: baseUrl,
           connectTimeout: const Duration(seconds: 15),
           receiveTimeout: const Duration(seconds: 15),
           headers: {
@@ -16,7 +17,7 @@ class Dio_client {
             "Accept": "application/json"
           }),
     );
-    dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+    dio.interceptors.add(AuthInterceptor(dio));
   }
 
   Future<Response> get(
