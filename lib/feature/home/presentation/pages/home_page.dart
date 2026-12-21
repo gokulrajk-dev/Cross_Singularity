@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:singularity/feature/attendance_log/presentation/pages/attendance_log_page.dart';
 import 'package:singularity/feature/auth/presentation/cubit/Auth_cubit.dart';
 import 'package:singularity/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:singularity/feature/home/presentation/cubit/home_cubit_state.dart';
 import 'package:singularity/feature/home/presentation/widgets/home_bottom_nav.dart';
 import 'package:singularity/feature/overview/presentation/pages/overview_page.dart';
+import 'package:singularity/feature/subjects/pages/subjects_page.dart';
+import 'package:singularity/feature/timetable/presentation/pages/timetable_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -43,10 +46,10 @@ class _HomePageState extends State<HomePage> {
               index: selectedIndex,
               children: const [
                 OverviewPage(),
-                Center(child: Text('Attendance Log Page')),
+                AttendanceLogPage(),
                 Center(child: Text('Attendance Record Page')),
-                Center(child: Text('Timetable Page')),
-                Center(child: Text('Subjects Page')),
+                TimetablePage(),
+                SubjectViews(isHome: false,),
                 Center(child: Text('Profile Page')),
               ],
             ),

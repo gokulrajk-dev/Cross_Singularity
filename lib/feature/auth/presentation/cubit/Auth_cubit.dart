@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:singularity/feature/auth/domain/repositories/login_repo.dart';
+import 'package:singularity/feature/auth/data/repositories/login_repo.dart';
+
 import 'package:singularity/shared/storage/token_Storage.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }

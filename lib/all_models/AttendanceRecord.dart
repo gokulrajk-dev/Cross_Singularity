@@ -1,5 +1,6 @@
+import 'package:intl/intl.dart';
 import 'package:singularity/all_models/AttendanceSession.dart';
-import 'package:singularity/all_models/StudentEnrollment.dart';
+import 'package:singularity/shared/models/StudentEnrollment.dart';
 
 class AttendanceRecord {
   final int? id;
@@ -28,34 +29,41 @@ class AttendanceRecord {
       this.updatedAt});
 
   factory AttendanceRecord.fromJson(Map<String, dynamic> j) => AttendanceRecord(
-      id: j['id'] is num ? (j['id'] as num).toInt() : null,
-      session: j['session'] is Map
-          ? AttendanceSession.fromJson(Map<String, dynamic>.from(j['session']))
-          : null,
-      enrollment: j['enrollment'] is Map
-          ? StudentEnrollment.fromJson(
-              Map<String, dynamic>.from(j['enrollment']))
-          : null,
-      status: j['status']?.toString(),
-      timing: j['timing'] == null
-          ? null
-          : DateTime.tryParse(j['timing'].toString()),
-      entryTime: j['entry_time'] == null
-          ? null
-          : DateTime.tryParse(j['entry_time'].toString()),
-      exitTime: j['exit_time'] == null
-          ? null
-          : DateTime.tryParse(j['exit_time'].toString()),
-      recognizedAt: j['recognized_at'] == null
-          ? null
-          : DateTime.tryParse(j['recognized_at'].toString()),
-      confidenceScore: j['confidence_score'] is num
-          ? (j['confidence_score'] as num).toDouble()
-          : null,
-      markedByAi: j['marked_by_ai'] is bool ? j['marked_by_ai'] : null,
-      updatedAt: j['updated_at'] == null
-          ? null
-          : DateTime.tryParse(j['updated_at'].toString()));
+        id: j['id'] is num ? (j['id'] as num).toInt() : null,
+        session: j['session'] is Map
+            ? AttendanceSession.fromJson(
+                Map<String, dynamic>.from(j['session']))
+            : null,
+        enrollment: j['enrollment'] is Map
+            ? StudentEnrollment.fromJson(
+                Map<String, dynamic>.from(j['enrollment']))
+            : null,
+        status: j['status']?.toString(),
+        timing: parseDate(
+          j['timing'],
+          format: 'dd MMM yyyy',
+        ),
+        entryTime: parseDate(
+          j['entry_time'],
+          format: 'hh:mm a',
+        ),
+        exitTime: parseDate(
+          j['exit_time'],
+          format: 'hh:mm a',
+        ),
+        recognizedAt: parseDate(
+          j['recognized_at'],
+          format: 'dd MMM yyyy, hh:mm a',
+        ),
+        updatedAt: parseDate(
+          j['updated_at'],
+          format: 'dd MMM yyyy, hh:mm a',
+        ),
+        confidenceScore: j['confidence_score'] is num
+            ? (j['confidence_score'] as num).toDouble()
+            : null,
+        markedByAi: j['marked_by_ai'] is bool ? j['marked_by_ai'] : null,
+      );
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -70,4 +78,17 @@ class AttendanceRecord {
         'marked_by_ai': markedByAi,
         'updated_at': updatedAt?.toIso8601String()
       };
+
+  static DateTime? parseDate(
+    dynamic value, {
+    String format = 'yyyy-MM-dd',
+  }) {
+    if (value == null) return null;
+
+    try {
+      return DateFormat(format).parse(value.toString());
+    } catch (_) {
+      return null;
+    }
+  }
 }

@@ -40,6 +40,6 @@ class Api_endpoint {
   static const String AttendanceSessionCrud = "/Attendance/AttendanceSessionCrud/";
   static const String AttendanceSessionUpdate = "/Attendance/AttendanceSessionUpdate/";
 
-  static const String AttendanceRecordCrud = "/Attendance/AttendanceRecordCrud/";
+  static const String AttendanceLogRecordCrud = "/Attendance/AttendanceRecordCrud/";
   static const String VerifyStudentFace = "/Attendance/verify-student-face/";
 }

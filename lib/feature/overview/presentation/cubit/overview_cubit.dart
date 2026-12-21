@@ -8,13 +8,29 @@ class OverviewCubit extends Cubit<OverviewCubitState> {
 
   final collegeRepo = OverViewRepo();
 
+  Future<void> init() async {
+    await Future.wait([
+      getCollege(),
+    ]);
+  }
+
   Future<void> getCollege() async {
+    emit(state.copyWith(
+      collegeStatus: ApiStatus.loading,
+    ));
+
     try {
       final college = await collegeRepo.GetCollegeApi();
-      emit(OverviewCubitState(
-          status: ApiStatus.success, college: college, err: state.err));
+
+      emit(state.copyWith(
+        collegeStatus: ApiStatus.success,
+        college: college,
+      ));
     } catch (e) {
-      emit(OverviewCubitState(status: ApiStatus.success, err: state.err));
+      emit(state.copyWith(
+        collegeStatus: ApiStatus.failed,
+        err: e.toString(),
+      ));
     }
   }
 }

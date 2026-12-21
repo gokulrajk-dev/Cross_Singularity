@@ -1,8 +1,6 @@
 import 'package:singularity/all_models/Classroom.dart';
-import 'package:singularity/all_models/Subject.dart';
+import 'package:singularity/feature/subjects/model/Subject.dart';
 import 'package:singularity/shared/models/Teacher.dart';
-
-
 
 class SubjectTeacher {
   final int? id;
@@ -25,16 +23,11 @@ class SubjectTeacher {
       this.updatedAt});
 
   factory SubjectTeacher.fromJson(Map<String, dynamic> j) => SubjectTeacher(
-      id: j['id'] ??0,
-      subject: j['subject'] is Map
-          ? Subject.fromJson(j['subject'])
-          : null,
-      teacher: j['teacher'] is Map
-          ? Teacher.fromJson(j['teacher'])
-          : null,
-      classroom: j['classroom'] is Map
-          ? Classroom.fromJson(j['classroom'])
-          : null,
+      id: j['id'] ?? 0,
+      subject: j['subject'] is Map ? Subject.fromJson(j['subject']) : null,
+      teacher: j['teacher'] is Map ? Teacher.fromJson(j['teacher']) : null,
+      classroom:
+          j['classroom'] is Map ? Classroom.fromJson(j['classroom']) : null,
       academicYear: j['academic_year']?.toString(),
       isActive: j['is_active'] is bool ? j['is_active'] : null,
       createdAt: j['created_at'] == null
