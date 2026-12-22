@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:singularity/all_models/AttendanceSession.dart';
-import 'package:singularity/shared/models/StudentEnrollment.dart';
+import 'package:singularity/feature/attendance_record/data/StudentEnrollment.dart';
 
 class AttendanceRecord {
   final int? id;

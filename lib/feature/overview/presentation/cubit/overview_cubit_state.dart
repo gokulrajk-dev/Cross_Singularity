@@ -1,6 +1,5 @@
 import 'package:singularity/all_models/College.dart';
-
-import 'package:singularity/shared/models/StudentEnrollment.dart';
+import 'package:singularity/feature/attendance_record/data/StudentEnrollment.dart';
 import 'package:singularity/shared/widget/status_class.dart';
 
 class OverviewCubitState {

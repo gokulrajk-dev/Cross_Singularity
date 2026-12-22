@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:singularity/feature/attendance_log/presentation/pages/attendance_log_page.dart';
+import 'package:singularity/feature/attendance_record/pages/attendance_record_page.dart';
 import 'package:singularity/feature/auth/presentation/cubit/Auth_cubit.dart';
 import 'package:singularity/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:singularity/feature/home/presentation/cubit/home_cubit_state.dart';
@@ -47,7 +49,7 @@ class _HomePageState extends State<HomePage> {
               children: const [
                 OverviewPage(),
                 AttendanceLogPage(),
-                Center(child: Text('Attendance Record Page')),
+                AttendanceRecordView(),
                 TimetablePage(),
                 SubjectViews(isHome: false,),
                 Center(child: Text('Profile Page')),

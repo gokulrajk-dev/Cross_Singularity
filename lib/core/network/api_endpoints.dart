@@ -23,7 +23,8 @@ class Api_endpoint {
   static const String DepartmentCrud = "/Classroom/DepartmentCrud/";
   static const String ProgramCrud = "/Classroom/ProgramCrud/";
   static const String ClassroomCrud = "/Classroom/ClassroomCrud/";
-  static const String SimpleClassroomCrud = "/Classroom/simpleClassroomCrudView/";
+  static const String SimpleClassroomCrud =
+      "/Classroom/simpleClassroomCrudView/";
 
   static const String SubjectCrud = "/Classroom/SubjectCrud/";
   static const String SubjectTeacherCrud = "/Classroom/SubjectTeacherCrud/";
@@ -33,13 +34,21 @@ class Api_endpoint {
 
   static const String StudentCrud = "/Students/StudentCrud/";
   static const String StudentEnrollment = "/Students/StudentEnrollmentCrud/";
-  static const String StudentFaceRecognizer = "/Students/StudentFaceRecognizerCrud/";
+  static const String StudentFaceRecognizer =
+      "/Students/StudentFaceRecognizerCrud/";
 
   // ==================== ATTENDANCE ====================
 
-  static const String AttendanceSessionCrud = "/Attendance/AttendanceSessionCrud/";
-  static const String AttendanceSessionUpdate = "/Attendance/AttendanceSessionUpdate/";
+  static const String AttendanceSessionCrud =
+      "/Attendance/AttendanceSessionCrud/";
+  static const String AttendanceSessionUpdate =
+      "/Attendance/AttendanceSessionUpdate/";
 
-  static const String AttendanceLogRecordCrud = "/Attendance/AttendanceRecordCrud/";
+  static const String AttendanceLogRecordCrud =
+      "/Attendance/AttendanceRecordCrud/";
   static const String VerifyStudentFace = "/Attendance/verify-student-face/";
+
+  static String getStudentEnrollment(String date) {
+    return date.isEmpty ? StudentEnrollment : "$StudentEnrollment?timing=$date";
+  }
 }

@@ -47,7 +47,7 @@ class StudentEnrollment {
         updatedAt: j['updated_at'] == null
             ? null
             : DateTime.tryParse(j['updated_at'].toString()),
-        AttendanceLogRecords: (j["AttendanceLogRecords"] as List?)
+        AttendanceLogRecords: (j["attendance_records"] as List?)
             ?.map(
               (e) => AttendanceRecord.fromJson(e),
             )
